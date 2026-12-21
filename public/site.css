@@ -1,0 +1,197 @@
+:root {
+  color: #bdbdbd;
+  background: #22201e;
+  font: .85rem/1.35 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #ababab; outline-offset: 3px; }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  object-fit: fill;
+}
+
+main {
+  position: relative;
+  min-height: max(100vh, 500px);
+  min-height: max(100svh, 500px);
+  padding: 18px;
+}
+
+h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--stretch-x, 1), var(--stretch-y, 1));
+  margin: 0;
+  padding: 2px 8px;
+  background: #141414eb;
+  font-size: 1.33rem;
+  font-weight: 700;
+  letter-spacing: -.05em;
+  white-space: nowrap;
+}
+
+.controls {
+  position: absolute;
+  top: calc(50% + 24px * var(--stretch-y, 1));
+  left: 50%;
+  width: 217px;
+  transform: translateX(-50%) scale(var(--stretch-x, 1), var(--stretch-y, 1));
+  transform-origin: top center;
+  text-align: center;
+}
+
+.amount-wrap { position: relative; width: min(100%, 150px); margin-inline: auto; }
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background: #191919;
+}
+
+#amount {
+  border-radius: 999px;
+  padding: 4px 27px 4px 11px;
+  background: #151515f5;
+  font-size: .99rem;
+  font-weight: 700;
+}
+
+input::placeholder, textarea::placeholder { color: #a7a7a7; opacity: 1; }
+.amount-wrap span {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  font-size: .7rem;
+  pointer-events: none;
+}
+
+summary {
+  display: inline-block;
+  cursor: pointer;
+  padding: 1px 5px;
+  color: #bdbdbd;
+  background: #151515eb;
+  font-size: .7rem;
+}
+summary::after { content: ' +'; }
+details[open] > summary::after { content: ' −'; }
+summary:hover { background: #303030; }
+.optional { margin: 5px 0 7px; }
+.optional input, .optional textarea { margin-top: 5px; }
+textarea { resize: vertical; }
+
+button[type='submit'] {
+  max-width: 100%;
+  min-height: 28px;
+  padding: 3px 7px;
+  border: 1px solid #5d5d5d;
+  border-radius: 2px;
+  background: #161616f5;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[type='submit']:hover { background: #303030; }
+button[type='submit']:disabled { opacity: .7; cursor: wait; }
+.approved { margin-top: 8px; }
+#form-status, #list-status, .donation-list { background: #151515eb; }
+#form-status, #list-status { margin: 6px 0 0; padding: 5px; overflow-wrap: anywhere; }
+#form-status strong, #receipt { display: block; }
+#receipt { font-size: .72rem; }
+#form-status.error { color: #d0d0d0; }
+.donation-list { list-style: none; padding: 5px 8px; margin: 6px 0 0; text-align: left; }
+.donation-list li { padding: 4px 0; border-top: 1px solid #8886; overflow-wrap: anywhere; }
+.donation-list li:first-child { border-top: 0; }
+.entry-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.entry-amount { white-space: nowrap; }
+.entry-description { margin: 3px 0 0; white-space: pre-wrap; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#amount-error {
+  position: fixed;
+  z-index: 3;
+  top: 4vh;
+  left: 50%;
+  width: min(94vw, 820px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: .12em .25em;
+  background: #d3d3d3e8;
+  color: #080808;
+  font-size: clamp(1.7rem, 5.5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-align: center;
+}
+
+#click-warning {
+  position: fixed;
+  z-index: 3;
+  bottom: 8vh;
+  left: 50%;
+  width: min(94vw, 880px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: .18em .35em;
+  background: #141414eb;
+  color: #bdbdbd;
+  font-size: clamp(1.7rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-align: center;
+  pointer-events: none;
+}
+
+.clicks-locked, .clicks-locked * { cursor: none !important; }
+
+#ban-screen {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  outline: 0;
+  padding: 20px;
+  background: #fff;
+  color: #000;
+  font: normal clamp(1.55rem, 6vw, 3.8rem)/1 'Old English Text MT', 'Edwardian Script ITC', 'French Script MT', 'Palace Script MT', 'Segoe Script', cursive;
+  letter-spacing: -.06em;
+  text-align: center;
+}
+
+#ban-screen strong { font-size: 2.5em; font-weight: inherit; line-height: .96; }
+.impact { animation: impact .29s ease-out both; }
+@keyframes impact {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  17% { translate: -9px 2px; rotate: -1.2deg; }
+  36% { translate: 7px -1px; rotate: .8deg; }
+  61% { translate: -4px 1px; rotate: -.4deg; }
+  78% { translate: 2px 0; rotate: .2deg; }
+}
+
+@media (prefers-reduced-motion: reduce) { .impact { animation: none; } }

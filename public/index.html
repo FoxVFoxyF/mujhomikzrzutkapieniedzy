@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
+  <title>mujhomikZRZUTKA</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <img class="backdrop" src="./assets/homik.gif" alt="" width="468" height="476" fetchpriority="high">
+  <p id="amount-error" role="alert" hidden></p>
+  <p id="click-warning" role="status" hidden>klikasz za szybko</p>
+  <div id="ban-screen" role="alert" tabindex="-1" hidden>
+    <strong>ban</strong>
+    <span>masz bana kurwa mac</span>
+  </div>
+  <main>
+    <div class="content">
+      <h1>homik hory</h1>
+      <div class="controls"><form id="donation-form" aria-label="Wpłata na homika" novalidate>
+        <label class="sr-only" for="amount">Kwota w złotych, maksymalnie 1000 zł</label>
+        <div class="amount-wrap">
+          <input id="amount" name="amount" type="text" inputmode="decimal" maxlength="10" placeholder="0,00" aria-describedby="amount-error" required>
+          <span aria-hidden="true">zł</span>
+        </div>
+
+        <details class="optional">
+          <summary>Dodaj nick lub opis</summary>
+          <label class="sr-only" for="nickname">Nick</label>
+          <input id="nickname" name="nickname" autocomplete="nickname" maxlength="40" placeholder="Nick">
+          <label class="sr-only" for="description">Opis</label>
+          <textarea id="description" name="description" rows="2" maxlength="240" placeholder="Opis"></textarea>
+        </details>
+
+        <button type="submit">wplac kase na homika (horego)</button>
+        <div id="form-status" role="status" hidden>
+          <strong id="reaction"></strong>
+          <span id="receipt"></span>
+        </div>
+      </form>
+
+      <details class="approved">
+        <summary>Approved donations</summary>
+        <ul class="donation-list" id="donation-list" hidden></ul>
+        <p id="list-status" role="status">Ładowanie wpłat…</p>
+      </details></div>
+    </div>
+  </main>
+</body>
+</html>
